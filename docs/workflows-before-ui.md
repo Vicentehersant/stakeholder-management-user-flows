@@ -2,7 +2,7 @@
 
 Stakeholder management in UX means agreeing with the company on how it works before
 you design any screen. This page is the worksheet behind
-[`workflow-mapper`](../agents/workflow-mapper.md). You can fill it in by hand or
+[`workflow-mapper`](../agent/subagents/workflow-mapper/instructions.md). You can fill it in by hand or
 let the agent do the first draft.
 
 ![Workflow vs user flow diagram for a bike workshop: five steps side by side, four marked as conflicts](images/workflow-vs-user-flow-diagram.png)
@@ -43,12 +43,12 @@ These go to a qualified person in that market. They are not legal advice.
 
 ![Workflows before UI in five stages: company workflows, conflicts, legal questions, main flows and edge cases, each with a gate and an owner](images/workflows-before-ui-process.png)
 
-The [`workflows-before-ui`](../skills/workflows-before-ui/SKILL.md) skill runs the five stages in order.
+The [`workflows-before-ui`](../agent/skills/workflows-before-ui/SKILL.md) skill runs the five stages in order.
 
-## Run it with Claude Code
+## Run it with the agent
 
 ```text
-Use the workflow-mapper agent on docs/meeting-notes.md.
+Map the company workflow in these notes and list the conflicts: <paste your notes>
 Task: booking a repair. Market: Spain.
 ```
 

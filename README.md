@@ -2,8 +2,8 @@
 
 # Stakeholder Management and User Flows for UX
 
-Agree on how the company works before you draw what the user sees. This repo has two
-Claude Code agents, one skill and two guides that take a project from stakeholder
+Agree on how the company works before you draw what the user sees. This repo has an
+AI agent, React components and two guides that take a project from stakeholder
 workflows to user flows with edge cases. No screens until the flows are agreed.
 
 **You can use it without AI.** The guides are worksheets you can fill in by hand.
@@ -33,30 +33,75 @@ the UI is designed, the change is expensive.
 
 ## What's inside
 
+Built on [eve](https://eve.dev), Vercel's open-source agent framework, in TypeScript.
+
 | Piece | Type | What it does |
 |---|---|---|
-| [`workflow-mapper`](agents/workflow-mapper.md) | Agent | Maps stakeholders and the company workflow, compares it with the user flow, lists conflicts |
-| [`user-flow-designer`](agents/user-flow-designer.md) | Agent | Draws simple main flows, then adds edge cases as a second layer |
-| [`workflows-before-ui`](skills/workflows-before-ui/SKILL.md) | Skill | Runs the five stages in order, with a gate after each one |
+| [`agent/`](agent/instructions.md) | Agent | Coordinates the five stages and asks before it guesses |
+| [`workflow-mapper`](agent/subagents/workflow-mapper/instructions.md) | Subagent | Maps stakeholders and company steps, then calls `compare_workflow` |
+| [`user-flow-designer`](agent/subagents/user-flow-designer/instructions.md) | Subagent | Draws the main path, then the edge cases, and calls `check_flow` |
+| [`compare_workflow`](agent/lib/workflow.ts) | Tool | Finds hidden approvals and waits, steps out of order, missing or unused data |
+| [`check_flow`](agent/lib/flow.ts) | Tool | Finds dead ends, branches in the main path and waits without a status. Returns a mermaid diagram |
+| [`search_ux_notes`](agent/lib/search.ts) | Tool | Retrieval (RAG) over [`knowledge.json`](agent/lib/knowledge.json), so decisions cite a note |
+| [`approve_main_flow`](agent/tools/approve_main_flow.ts) | Tool | Stops and waits for a person. Refused while a conflict is open |
+| [`agent/skills/`](agent/skills) | Skills | The order of work and the legal questions to ask |
+| [`ui/`](ui/components) | React components | Show the results of the tools |
 
-## Install in Claude Code
+The checks are plain code, so the same input always gives the same conflicts. The
+model writes the options and the recommendation. A person decides.
+
+## Run the agent
+
+You need Node 24 or newer.
 
 ```bash
 git clone https://github.com/Vicentehersant/stakeholder-management-user-flows.git
 cd stakeholder-management-user-flows
-mkdir -p ~/.claude/agents ~/.claude/skills
-cp agents/*.md ~/.claude/agents/
-cp -R skills/* ~/.claude/skills/
+npm install
+npx eve dev
 ```
 
-Then ask:
+Use `/login` in the terminal to connect a model provider, and `/model` to change the
+model. Model calls are billed by the provider you choose. Then try:
 
 ```text
-Use the workflow-mapper agent on docs/meeting-notes.md.
-Task: booking a repair. Market: Spain.
+Bike workshop in Spain, task: book a repair. The mechanic inspects the bike and sets
+the final price by hand. Riders want to pay online before they drop off the bike.
+List the conflicts.
 ```
 
-These are first versions. If something does not work on your project, open an issue.
+To put it online, run `npx eve deploy`. Replace `placeholderAuth()` in
+[`agent/channels/eve.ts`](agent/channels/eve.ts) with your own sign-in before you let
+people in from a browser.
+
+## UI components
+
+![Demo of the components: stages, workflow comparison, conflicts, user flow and approval](docs/images/ui-components.png)
+
+```bash
+npm run ui
+```
+
+| Component | Shows |
+|---|---|
+| `GateStepper` | The stage the project is in |
+| `WorkflowCompare` | Company steps next to user steps, with the conflicts between them |
+| `ConflictList` | Each conflict in plain words |
+| `FlowCanvas` | The main path, with the edge cases on or off |
+| `ApprovalCard` | The decision. Approve stays off while a conflict is open |
+| `FlowNode`, `PixelFrame` | The pieces the others are made of |
+
+They take the output of the tools as props. Colors live in
+[`ui/tokens.css`](ui/tokens.css), so you can use your own brand.
+
+## Make it yours
+
+- Replace the notes in `agent/lib/knowledge.json` with your team's research and rules.
+- Edit the instructions. They are markdown.
+- Run `npm test` for the checks and `npm run eval` to grade the agent with a real model.
+
+These are first versions. The code checks have tests. The evals have not been run
+against a real model yet. If something fails on your project, open an issue.
 
 ## FAQ
 
@@ -72,7 +117,7 @@ No. It lists questions for a qualified person in your market.
 
 ## Related
 
-- [vhs-agents-and-skills](https://github.com/Vicentehersant/vhs-agents-and-skills): the wider collection for UX, design systems, accessibility, research and SEO
+- [vhs-agents-and-skills](https://github.com/Vicentehersant/vhs-agents-and-skills): the same method as Claude Code subagents, plus a wider collection for UX, design systems, accessibility, research and SEO
 - [Centre Point Global case study](https://vicentehernaiz.tech/projects/centre-point-global): real flows with their edge cases
 
 ## Author

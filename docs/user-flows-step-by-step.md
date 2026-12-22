@@ -54,10 +54,10 @@ flowchart LR
 Rejected · revised · overdue · missing data · duplicate · cancelled · no matching
 option · waiting for approval · no account · no connection
 
-## Run it with Claude Code
+## Run it with the agent
 
 ```text
-Use the user-flow-designer agent on docs/flows/workflows.md.
+Design the user flow for this agreed workflow: <paste it>
 Main flow: booking a repair. Pass 1 only.
 ```
 

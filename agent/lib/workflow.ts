@@ -103,7 +103,9 @@ export function compareWorkflow({ task, company, user, links }: Comparison): Com
           kind: "different-order",
           company: early.company,
           user: early.user,
-          detail: `The user does ${early.user} before ${late.user}, but the company does ${late.company} before ${early.company}.`,
+          detail:
+            `The user expects "${user[userIndex.get(early.user)!]!.action}" before "${user[userIndex.get(late.user)!]!.action}", ` +
+            `but the company does "${company[companyIndex.get(late.company)!]!.action}" before "${company[companyIndex.get(early.company)!]!.action}".`,
         });
       }
     }
