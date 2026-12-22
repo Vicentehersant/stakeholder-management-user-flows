@@ -1,0 +1,17 @@
+[
+  { "id": "hick", "title": "Hick's Law", "text": "It takes longer to choose when there are too many options. Offer fewer choices per step, group filters and set sensible defaults." },
+  { "id": "default-effect", "title": "Default effect", "text": "People keep the default. Set it to the best choice for the user, not for the business." },
+  { "id": "fitts", "title": "Fitts's Law", "text": "Targets that are large and close are faster to reach. Make the main action big and keep it in the thumb zone on mobile." },
+  { "id": "proximity", "title": "Proximity", "text": "Spacing shows what belongs together. Gaps between groups must be larger than gaps inside a group." },
+  { "id": "cognitive-load", "title": "Cognitive load", "text": "Every element costs attention. Prefer recognition over recall: show examples, previews and the selected state." },
+  { "id": "progressive-disclosure", "title": "Progressive disclosure", "text": "Ask for the minimum first and put advanced options behind a step. Long forms work better in sections." },
+  { "id": "jakob", "title": "Jakob's Law", "text": "Users expect a product to work like the ones they already know. Break a convention only with a strong reason." },
+  { "id": "system-status", "title": "Visibility of system status", "text": "Always show what is happening: loading, saving, sent, pending approval or waiting for a person. A wait without a status feels like an error." },
+  { "id": "user-control", "title": "User control", "text": "Going back always works. Destructive actions can be undone or are confirmed. No flow without an exit." },
+  { "id": "error-prevention", "title": "Error prevention", "text": "Prevent the error before you write its message: limit the input with pickers, masks and formats." },
+  { "id": "error-recovery", "title": "Error recovery", "text": "A rejected document, form or payment says why it was rejected, in plain words, and links to the exact place to fix it." },
+  { "id": "goal-gradient", "title": "Goal-gradient effect", "text": "Motivation rises near the end. Show progress in a process with several steps and count the steps that are left." },
+  { "id": "peak-end", "title": "Peak-end rule", "text": "People judge an experience by its peak and its end. Take care of confirmation and success screens." },
+  { "id": "resume", "title": "Zeigarnik effect", "text": "People remember unfinished tasks. Save progress and let them continue a flow they left halfway." },
+  { "id": "empty-state", "title": "Empty states", "text": "An empty list or a search without results explains why it is empty and offers the next step. Never leave a dead end." }
+]

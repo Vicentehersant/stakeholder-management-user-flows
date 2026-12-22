@@ -1,0 +1,40 @@
+{
+  "name": "stakeholder-management-user-flows",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An eve agent and React components for UX stakeholder management and user flows.",
+  "license": "MIT",
+  "author": "Vicente Hernaiz (https://vicentehernaiz.tech)",
+  "type": "module",
+  "imports": {
+    "#*": "./agent/*",
+    "#evals/*": "./evals/*"
+  },
+  "scripts": {
+    "dev": "eve dev",
+    "build": "eve build",
+    "deploy": "eve deploy",
+    "eval": "eve eval",
+    "test": "node --test tests/*.test.ts",
+    "typecheck": "tsc",
+    "ui": "vite ui",
+    "ui:build": "vite build ui"
+  },
+  "dependencies": {
+    "ai": "^7.1.4",
+    "eve": "^1.24.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.x",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "7.1.2",
+    "vite": "^8.3.3"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

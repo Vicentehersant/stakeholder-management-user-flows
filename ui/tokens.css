@@ -1,0 +1,19 @@
+/* Semantic tokens. Change these to match your brand; components never use raw colors. */
+:root {
+  --surface: #080c1d;
+  --surface-card: #11152a;
+  --surface-chip: #1b1834;
+  --text: #fafafa;
+  --text-muted: #c9c5de;
+  --accent: #c97fff;
+  --accent-strong: #8f00d8;
+  --user: #b9c4f8;
+  --on-user: #080c1d;
+  --line: #8a86a8;
+  --border: #4a4c6b;
+  --pixel: #4f1590;
+  --focus: #e8c6fd;
+  --radius: 6px;
+  --font: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
